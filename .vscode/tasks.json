@@ -1,0 +1,31 @@
+{
+  // Terminal → Ejecutar tarea… Las mismas órdenes del README (sección A.3), dentro del devcontainer.
+  // Los servidores usan --reload: al guardar un .py se reinician solos. Se paran con la papelera de la terminal.
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Entrenar el modelo", "type": "shell", "command": "python entrenar.py", "problemMatcher": [] },
+    {
+      "label": "ej01 · uvicorn --reload", "type": "shell",
+      "command": "uvicorn ej01_minimo:app --host 0.0.0.0 --port 8000 --reload",
+      "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated" }
+    },
+    { "label": "ej02 · contrato", "type": "shell", "command": "python ej02_contrato.py", "problemMatcher": [] },
+    {
+      "label": "ej03 · uvicorn --reload", "type": "shell",
+      "command": "uvicorn ej03_servicio:app --host 0.0.0.0 --port 8000 --reload",
+      "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated" }
+    },
+    { "label": "ej04 · cliente", "type": "shell", "command": "python ej04_cliente.py", "problemMatcher": [] },
+    { "label": "ej05 · errores", "type": "shell", "command": "python ej05_errores.py", "problemMatcher": [] },
+    {
+      "label": "ej06 · Streamlit", "type": "shell",
+      "command": "streamlit run ej06_streamlit.py --server.address 0.0.0.0 --server.headless true",
+      "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated" }
+    },
+    { "label": "API + Streamlit", "dependsOn": ["ej03 · uvicorn --reload", "ej06 · Streamlit"], "problemMatcher": [] },
+    {
+      "label": "Tests (pytest -v)", "type": "shell", "command": "python -m pytest -v",
+      "group": { "kind": "test", "isDefault": true }, "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  // Ejemplos de la teoría de FastAPI (UT02). Misma imagen que el devcontainer de las prácticas.
+  // Abrir ESTA carpeta (la del repositorio) en VS Code → «Reopen in Container».
+  "name": "UT02 · Ejemplos FastAPI",
+  "image": "carlostessier/ceiabd:pythonbase_latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy"
+      ],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    }
+  },
+  // --reload de uvicorn y Streamlit vigilan por sondeo: con volúmenes de Windows/OneDrive no llegan eventos.
+  "containerEnv": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "WATCHFILES_FORCE_POLLING": "true",
+    "STREAMLIT_SERVER_FILE_WATCHER_TYPE": "poll",
+    "STREAMLIT_BROWSER_GATHER_USAGE_STATS": "false"
+  },
+  // Paquetes (casi todos ya vienen en la imagen) y el modelo en modelos/, como en la opción C del README.
+  "postCreateCommand": "pip install -q -r requirements.txt",
+  // El modelo se reentrena CADA vez que arranca el contenedor (1-2 s): así nunca se carga un modelo.joblib
+  // guardado con otra versión de scikit-learn (por ejemplo, uno entrenado fuera, en Windows).
+  "postStartCommand": "python entrenar.py",
+  "forwardPorts": [8000, 8501],
+  "portsAttributes": {
+    "8000": { "label": "API FastAPI (/docs)", "onAutoForward": "notify" },
+    "8501": { "label": "Streamlit", "onAutoForward": "openBrowser" }
+  }
+}

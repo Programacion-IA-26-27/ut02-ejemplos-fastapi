@@ -1,0 +1,7 @@
+{
+  // Panel «Testing» (matraz): descubre test_ej03.py con pytest.
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["."],
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true }
+}

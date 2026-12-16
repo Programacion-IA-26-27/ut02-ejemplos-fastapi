@@ -1,0 +1,25 @@
+# docker compose up --build      ->  API en http://localhost:8000/docs y Streamlit en http://localhost:8501
+x-comun: &comun
+  build: .
+  image: ut02-ejemplos-fastapi
+  volumes:
+    - ./:/app                              # el código se edita fuera y se ve dentro al momento
+  environment:
+    API_URL: http://api:8000               # dentro de Docker, la API se llama "api", no 127.0.0.1
+    WATCHFILES_FORCE_POLLING: "true"       # --reload también con volúmenes de Windows
+    STREAMLIT_SERVER_FILE_WATCHER_TYPE: poll
+
+services:
+  api:
+    <<: *comun
+    command: uvicorn ej03_servicio:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+
+  streamlit:
+    <<: *comun
+    command: streamlit run ej06_streamlit.py --server.address 0.0.0.0 --server.headless true
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api

@@ -1,0 +1,64 @@
+{
+  // Ejecutar y depurar (F5) los ejemplos dentro del devcontainer. Pon un punto de ruptura y lanza.
+  // Los servidores van sin --reload para que el depurador pare en los puntos de ruptura.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ej01 · servicio mínimo (uvicorn)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["ej01_minimo:app", "--host", "0.0.0.0", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "justMyCode": true
+    },
+    {
+      "name": "ej02 · contrato Pydantic",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/ej02_contrato.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "ej03 · servicio del hipotiroidismo (uvicorn)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["ej03_servicio:app", "--host", "0.0.0.0", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "justMyCode": true
+    },
+    {
+      "name": "ej03 · SIN modelo (no arranca)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["ej03_servicio:app", "--host", "0.0.0.0", "--port", "8000"],
+      "env": { "MODELOS_DIR": "no_existe" },
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "ej04 · cliente httpx (con ej03 arrancado)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/ej04_cliente.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "ej05 · tres errores que no dan error",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/ej05_errores.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "ej06 · Streamlit",
+      "type": "debugpy", "request": "launch", "module": "streamlit",
+      "args": ["run", "ej06_streamlit.py", "--server.address", "0.0.0.0", "--server.headless", "true"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Tests (pytest -v)",
+      "type": "debugpy", "request": "launch", "module": "pytest", "args": ["-v"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    },
+    {
+      "name": "Entrenar el modelo",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/entrenar.py",
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "ej03 + ej06 · API y Streamlit a la vez",
+      "configurations": ["ej03 · servicio del hipotiroidismo (uvicorn)", "ej06 · Streamlit"],
+      "stopAll": true
+    }
+  ]
+}
